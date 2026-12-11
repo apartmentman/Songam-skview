@@ -100,7 +100,6 @@
         "height": 512
       },
       "image": "https://apartmentman.github.io/brand-logo.png",
-      "email": "realnest@naver.com",
       "sameAs": [
         "https://blog.naver.com/realnest",
         "https://www.instagram.com/apartment__man/"
@@ -768,6 +767,7 @@ body.lb-open{overflow:hidden}
   font-size:11.5px;line-height:1.85;color:rgba(255,255,255,.45);max-width:860px;
 }
 .copyright{margin-top:18px;font-size:11px;letter-spacing:.06em;color:rgba(255,255,255,.3)}
+.foot-admin{margin-top:8px;font-size:11px;letter-spacing:.02em;color:rgba(255,255,255,.4)}
 .foot-info{margin-top:22px;display:grid;gap:6px;max-width:860px}
 .foot-info p{font-size:11.5px;line-height:1.75;color:rgba(255,255,255,.5)}
 .foot-info b{display:inline-block;min-width:70px;color:var(--gold-light);font-weight:700}
@@ -1619,11 +1619,12 @@ body.lb-open{overflow:hidden}
       사업 일정과 조건은 분양 관계자의 안내에 따라 변경될 수 있습니다. 계약 전 반드시 현장 상담을 통해 최신 분양 조건을 확인하시기 바랍니다.
     </p>
     <div class="foot-info">
-      <p><b>작성·운영</b> 광주 아파트맨 · <a href="tel:1800-6589">분양상담 1800-6589</a> · <a href="mailto:realnest@naver.com">realnest@naver.com</a></p>
+      <p><b>작성·운영</b> 광주 아파트맨 · <a href="tel:1800-6589">분양상담 1800-6589</a></p>
       <p><b>자료 기준</b> 입주자모집공고 및 사업주체 분양 안내자료 · 최종 확인 2026-12-03</p>
-      <p><b>개인정보 안내</b> 방문예약 신청 시 이름·연락처·방문 희망 일시를 수집하며(관심 평형은 상담 과정에서 확인), 수집 목적은 방문예약 접수 및 분양 상담 안내입니다. 보유 기간은 방문 상담 완료 후 파기이며, 문의는 1800-6589 / realnest@naver.com입니다.</p>
+      <p><b>개인정보 안내</b> 방문예약 신청 시 이름·연락처·방문 희망 일시를 수집하며(관심 평형은 상담 과정에서 확인), 수집 목적은 방문예약 접수 및 분양 상담 안내입니다. 보유 기간은 방문 상담 완료 후 파기이며, 문의는 1800-6589입니다.</p>
     </div>
     <p class="copyright">© 2026 송암공원 중흥S클래스 SK VIEW. All rights reserved.</p>
+    <p class="foot-admin">홈페이지 관리자 김한섭</p>
   </div>
 </footer>
 
@@ -1682,12 +1683,12 @@ body.lb-open{overflow:hidden}
   /* =====================================================================
      [설정 1] 방문예약 알림 연동
      ---------------------------------------------------------------------
-     신청 버튼을 누르면 별도 절차 없이 realnest@naver.com 으로 예약 내용이
+     신청 버튼을 누르면 별도 절차 없이 분양 접수 메일로 예약 내용이
      자동 전송되고, 방문자에게는 완료 안내 창이 바로 표시됩니다.
      주소를 비우면 전송을 시도하지 않고 확인 창에서 전화·메일 안내만 표시합니다.
 
        · Formsubmit   : 'https://formsubmit.co/ajax/realnest@naver.com'  ← 현재 사용
-                        (처음 한 번은 realnest@naver.com 으로 활성화 메일이 오고,
+                        (처음 한 번은 위 주소로 활성화 메일이 오고,
                          메일의 'Activate Form' 링크를 눌러야 이후 알림이 전달됩니다.
                          활성화 전에는 신청이 전달되지 않아 방문자에게 전화·메일 안내가 표시됩니다.)
        · Formspree    : 'https://formspree.io/f/여기에_폼ID'
@@ -1695,7 +1696,7 @@ body.lb-open{overflow:hidden}
                         (스프레드시트 기록 + Gmail 발송 + 문자(SMS) API 연동을 한 번에 처리할 때 적합)
      ===================================================================== */
   var NOTIFICATION_ENDPOINT = 'https://formsubmit.co/ajax/realnest@naver.com';
-  var NOTIFICATION_EMAIL    = 'realnest@naver.com';
+  var NOTIFICATION_EMAIL    = NOTIFICATION_ENDPOINT.split('/').pop();
   var SALES_PHONE           = '1800-6589';
 
   /* =====================================================================
