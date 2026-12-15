@@ -176,8 +176,9 @@ h1,h2,h3{color:var(--ink);line-height:1.25;letter-spacing:-.03em}
   transition:background .18s ease,transform .18s ease,box-shadow .18s ease;
 }
 .hero-cta:hover{background:#14294c;transform:translateY(-1px);box-shadow:0 20px 34px -18px rgba(19,42,82,.9)}
-.hero-band{display:block;width:100%}
-.hero-band img{width:100%;height:auto;max-height:76vh;object-fit:cover;object-position:center top;display:block}
+.hero-band{display:block;width:100%;background:linear-gradient(180deg,#dce7f5 0%,#eef3fa 100%)}
+/* 공식 조감도는 하늘까지 온전히 보이도록 잘라내지 않고 원본 비율로 노출 */
+.hero-band img{width:100%;height:auto;display:block}
 
 /* ---------- 4. 핵심 요약 ---------- */
 .facts{
