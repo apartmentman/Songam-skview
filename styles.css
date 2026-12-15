@@ -325,6 +325,34 @@ h1,h2,h3{color:var(--ink);line-height:1.25;letter-spacing:-.03em}
   font-size:11.5px;font-weight:600;color:#7c8595;letter-spacing:-.01em;
 }
 
+/* 커뮤니티: 송암문화복지센터 (건물 + 시설 2열) */
+.cswc{
+  max-width:900px;margin:clamp(30px,4.4vw,52px) auto 0;
+  padding-top:clamp(22px,3.2vw,36px);border-top:1px solid var(--line);
+}
+.cswc .eyebrow{text-align:center}
+.cswc-h{
+  margin-top:6px;text-align:center;
+  font-size:clamp(17px,2.1vw,21px);font-weight:800;letter-spacing:-.04em;color:var(--ink);
+}
+.cswc .shot{margin-top:clamp(14px,2.2vw,20px)}
+.fac-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:clamp(8px,1.4vw,12px);margin:clamp(16px,2.4vw,24px) auto 0;
+}
+.fac-grid figure{margin:0;min-width:0}
+.fac-grid .ph{
+  display:block;overflow:hidden;background:#f4f7fb;
+  border:1px solid var(--line-2);border-radius:10px;
+}
+.fac-grid img{
+  display:block;width:100%;height:auto;
+  aspect-ratio:8/5;object-fit:cover;
+}
+.fac-grid figcaption{margin-top:6px;text-align:center;letter-spacing:-.02em}
+.fac-grid figcaption b{display:block;font-size:12.5px;font-weight:800;color:var(--ink)}
+.fac-grid figcaption small{display:block;margin-top:1px;font-size:11px;font-weight:600;color:var(--muted)}
+
 /* ---------- 7. 평면도 ---------- */
 .plans{
   max-width:700px;margin:0 auto;
@@ -652,6 +680,9 @@ body.modal-open{overflow:hidden}
   .fac{grid-template-columns:1fr}
   .fac-shots{gap:8px}
   .fac-shots figcaption{font-size:11px}
+  .fac-grid{gap:8px}
+  .fac-grid figcaption b{font-size:11.5px}
+  .fac-grid figcaption small{font-size:10.5px}
   .plan figcaption{font-size:12.5px}
   .plan figcaption b{font-size:15px}
 }
