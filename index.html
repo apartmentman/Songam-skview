@@ -2067,7 +2067,7 @@ body.lb-open{overflow:hidden}
   // 성공  : { status: 'sent' }
   // 실패  : { status: 'failed', reason: 'file' | 'network' | 'timeout' | 'activation' | 'http', detail }
   // 미설정: { status: 'disabled' }
-  var SEND_TIMEOUT = 15000;
+  var SEND_TIMEOUT = 30000;
 
   function postNotification(payload) {
     return fetch(NOTIFICATION_ENDPOINT, {
