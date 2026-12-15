@@ -1687,16 +1687,13 @@ body.lb-open{overflow:hidden}
      자동 전송되고, 방문자에게는 완료 안내 창이 바로 표시됩니다.
      주소를 비우면 전송을 시도하지 않고 확인 창에서 전화·메일 안내만 표시합니다.
 
-       · Formsubmit   : 'https://formsubmit.co/ajax/realnest@naver.com'  ← 현재 사용
-                        (처음 한 번은 위 주소로 활성화 메일이 오고,
-                         메일의 'Activate Form' 링크를 눌러야 이후 알림이 전달됩니다.
-                         활성화 전에는 신청이 전달되지 않아 방문자에게 전화·메일 안내가 표시됩니다.)
+       · Google Apps  : 'https://script.google.com/macros/s/..../exec'  ← 현재 사용
+                        (한스 님 Google 계정 웹앱이 realnest@naver.com 으로 접수 내용을 발송합니다.
+                         FormSubmit 은 Cloudflare 봇 차단(403)으로 사용하지 않습니다.)
        · Formspree    : 'https://formspree.io/f/여기에_폼ID'
-       · Google Apps  : 'https://script.google.com/macros/s/..../exec'
-                        (스프레드시트 기록 + Gmail 발송 + 문자(SMS) API 연동을 한 번에 처리할 때 적합)
      ===================================================================== */
-  var NOTIFICATION_ENDPOINT = 'https://formsubmit.co/ajax/realnest@naver.com';
-  var NOTIFICATION_EMAIL    = NOTIFICATION_ENDPOINT.split('/').pop();
+  var NOTIFICATION_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyAYxWrnKOfKm80mg0H-g2mHyw7LARbAmCsqJEgHjDoFHV6Yhil_04QSLHeY1WFv7UA6g/exec';
+  var NOTIFICATION_EMAIL    = 'realnest@naver.com';
   var SALES_PHONE           = '1800-6589';
 
   /* =====================================================================
@@ -2075,7 +2072,7 @@ body.lb-open{overflow:hidden}
   function postNotification(payload) {
     return fetch(NOTIFICATION_ENDPOINT, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify(payload)
     }).then(function (res) {
       return res.text().then(function (raw) {
@@ -2308,7 +2305,8 @@ body.lb-open{overflow:hidden}
       '개인정보동의': '동의',
       '_subject': '[송암공원 중흥S클래스 SK VIEW] 방문예약 신청 - ' + name,
       '_template': 'table',
-      '_captcha': 'false'
+      '_captcha': 'false',
+      '접수페이지': '송암공원 중흥S클래스 SK VIEW'
     };
 
     submitting = true;
